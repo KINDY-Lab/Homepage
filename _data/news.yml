@@ -6,7 +6,8 @@
   desc_zh: "KINDY Lab负责人黄润珂博士荣获香港中文大学（深圳）2026年度青年科研奖。2026年全校仅五位获奖者，黄润珂博士是人文社科学院近三年来唯一一位获得该奖项的教师。 继2025年获得院级青年科研奖后，此次荣誉是课题组发展的又一重要里程碑。"
   badge: "Award"
   featured: true
-  image: "assets/images/lab/award-2026-news-people.jpg"
+  image: "assets/images/lab/award-2026-news-enhanced.jpg"
+  image_ai_enhanced: true
 
 - date: "2026-10"
   category: "paper"

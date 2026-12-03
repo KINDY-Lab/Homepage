@@ -59,7 +59,7 @@ title: KINDY Lab — CUHK Shenzhen
       <div class="about-image reveal">
         <div class="about-img-main reveal-img about-carousel" data-rotation="6000">
           <div class="about-slide is-active" data-year="2026" data-institution="CUHKSZ">
-            <img class="award-photo-2026" src="{{ 'assets/images/lab/award-2026-about-people.jpg' | relative_url }}" alt="2026 CUHKSZ Young Researcher Award ceremony" loading="lazy" />
+            <img class="award-photo-2026" src="{{ 'assets/images/lab/award-2026-about-enhanced.jpg' | relative_url }}" alt="2026 CUHKSZ Young Researcher Award ceremony" loading="lazy" />
           </div>
           <div class="about-slide" data-year="2025" data-institution="HSS" hidden>
             <img src="{{ 'assets/images/lab/event-young-research-award.jpg' | relative_url }}" alt="2025 HSS Young Researcher Award ceremony" loading="lazy" />
@@ -74,6 +74,7 @@ title: KINDY Lab — CUHK Shenzhen
           <div class="about-img-badge-text" data-en="Young Researcher Award" data-zh="青年科研奖">Young Researcher Award</div>
           <div class="about-img-institution">CUHKSZ</div>
         </div>
+        <p class="about-photo-note" data-en="AI-enhanced ceremony image" data-zh="AI增强处理的颁奖现场图像">AI-enhanced ceremony image</p>
       </div>
       <div class="about-text reveal">
         <div class="section-label" data-en="About KINDY Lab" data-zh="关于 KINDY Lab">About KINDY Lab</div>
@@ -546,16 +547,20 @@ title: KINDY Lab — CUHK Shenzhen
     <div class="news-layout">
       {% assign sorted_news = site.data.news | sort: "date" | reverse %}
       {% assign featured_news = sorted_news | where: "featured", true %}
+      {% assign newest_feature = featured_news | slice: 0, 1 %}
+      {% assign other_features = featured_news | slice: 1, 99 %}
+      {% assign news_slides = newest_feature | concat: site.data.news_gallery | concat: other_features %}
       <div class="news-featured reveal">
         <div class="news-carousel">
-          {% for item in featured_news %}
+          {% for item in news_slides %}
           <div class="news-slide{% if forloop.first %} is-active{% endif %}" {% unless forloop.first %}hidden{% endunless %}>
             <img class="news-slide-photo{% if item.date == '2026-12' %} award-photo-2026{% endif %}" src="{{ item.image | relative_url }}" alt="{{ item.title_en | escape }}" loading="lazy" />
             <div class="news-featured-content">
-              <div class="news-category">{{ item.badge }}</div>
+              <div class="news-category" data-en="{{ item.badge | escape }}" data-zh="{{ item.badge_zh | default: item.badge | escape }}">{{ item.badge }}</div>
               <div class="news-featured-title" data-en="{{ item.title_en | escape }}" data-zh="{{ item.title_zh | escape }}">{{ item.title_en }}</div>
               <p class="news-featured-desc" data-en="{{ item.desc_en | escape }}" data-zh="{{ item.desc_zh | escape }}">{{ item.desc_en }}</p>
-              <div class="news-date">{{ item.date }}</div>
+              {% if item.date %}<div class="news-date">{{ item.date }}</div>{% endif %}
+              {% if item.image_ai_enhanced %}<div class="news-photo-note" data-en="AI-enhanced ceremony image" data-zh="AI增强处理的颁奖现场图像">AI-enhanced ceremony image</div>{% endif %}
             </div>
           </div>
           {% endfor %}
@@ -567,7 +572,11 @@ title: KINDY Lab — CUHK Shenzhen
         </div>
       </div>
       <div class="news-list reveal">
-        {% for item in sorted_news limit: 10 %}
+        {% for item in sorted_news %}
+        {% if forloop.index == 9 %}
+        <details class="news-archive">
+          <summary><span data-en="More news &amp; updates" data-zh="更多新闻动态">More news &amp; updates</span> <span class="news-archive-count">({{ sorted_news.size | minus: 8 }})</span></summary>
+        {% endif %}
         {% if item.url %}<a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" class="news-item">{% else %}<div class="news-item">{% endif %}
           <div class="news-item-dot"></div>
           <div>
@@ -579,6 +588,7 @@ title: KINDY Lab — CUHK Shenzhen
           </div>
         {% if item.url %}</a>{% else %}</div>{% endif %}
         {% endfor %}
+        {% if sorted_news.size > 8 %}</details>{% endif %}
       </div>
     </div>
   </div>

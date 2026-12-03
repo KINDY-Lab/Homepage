@@ -2093,3 +2093,25 @@ footer {
   .about-image .about-img-badge { gap:8px; padding:8px 12px; }
   .about-image .about-img-badge-num { font-size:24px; }
 }
+
+/* Preserve lab-wide news gallery alongside the new awards. */
+.news-layout { align-items:start; }
+.news-slide-photo, .news-slide-photo.award-photo-2026 {
+  display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:contain;
+  object-position:center; background:var(--cream-2);
+}
+.about-slide img.award-photo-2026 { object-fit:contain; object-position:center; }
+.about-photo-note { margin:6px 0 0; font-size:11px; color:var(--text-muted); text-align:right; }
+.about-photo-note[hidden] { display:none!important; }
+.news-photo-note { margin-top:6px; color:rgba(255,255,255,.65); font-size:11px; }
+.news-featured-desc { color:rgba(255,255,255,.78); }
+.news-date { color:rgba(255,255,255,.65); }
+.news-featured-content { min-height:260px; }
+.news-carousel-controls { flex-wrap:wrap; gap:12px; }
+.news-carousel-controls .news-carousel-dots { flex-wrap:wrap; justify-content:center; gap:7px; }
+.news-carousel-controls .news-carousel-dot { flex-shrink:0; }
+.news-archive { margin-top:10px; }
+.news-archive summary { cursor:pointer; padding:14px 0; color:var(--purple-600); font-size:14px; font-weight:600; }
+.news-archive-count { font-weight:400; color:var(--text-muted); }
+.news-archive .news-item:last-child { border-bottom:0; }
+@media(max-width:768px) { .news-featured-content { min-height:0; } }

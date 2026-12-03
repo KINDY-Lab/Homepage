@@ -243,9 +243,11 @@
     var badge=about.parentElement.querySelector('.about-img-badge');
     badge.querySelector('.about-img-badge-num').textContent=slide.dataset.year;
     badge.querySelector('.about-img-institution').textContent=slide.dataset.institution;
+    var note=about.parentElement.querySelector('.about-photo-note');
+    if(note) note.hidden=slide.dataset.year !== '2026';
   });
   var newsCarousel=document.querySelector('.news-carousel');
-  if(newsCarousel) initSlideShow(newsCarousel,'.news-slide',newsCarousel.querySelector('.news-carousel-dots'),8000);
+  if(newsCarousel) initSlideShow(newsCarousel,'.news-slide',newsCarousel.querySelector('.news-carousel-dots'),6000);
 
   // ===== CHARITY PHOTO LIGHTBOX =====
   var lightbox = document.getElementById('charity-lightbox');
