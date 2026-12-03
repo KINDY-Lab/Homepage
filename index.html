@@ -59,7 +59,7 @@ title: KINDY Lab — CUHK Shenzhen
       <div class="about-image reveal">
         <div class="about-img-main reveal-img about-carousel" data-rotation="6000">
           <div class="about-slide is-active" data-year="2026" data-institution="CUHKSZ">
-            <img class="award-photo-2026" src="{{ 'assets/images/lab/young-researcher-award-2026.jpg' | relative_url }}" alt="2026 CUHKSZ Young Researcher Award ceremony" loading="lazy" />
+            <img class="award-photo-2026" src="{{ 'assets/images/lab/award-2026-about-people.jpg' | relative_url }}" alt="2026 CUHKSZ Young Researcher Award ceremony" loading="lazy" />
           </div>
           <div class="about-slide" data-year="2025" data-institution="HSS" hidden>
             <img src="{{ 'assets/images/lab/event-young-research-award.jpg' | relative_url }}" alt="2025 HSS Young Researcher Award ceremony" loading="lazy" />
@@ -559,9 +559,11 @@ title: KINDY Lab — CUHK Shenzhen
             </div>
           </div>
           {% endfor %}
-          <button type="button" class="news-carousel-prev" aria-label="Previous news">&#10094;</button>
-          <button type="button" class="news-carousel-next" aria-label="Next news">&#10095;</button>
-          <div class="news-carousel-dots"></div>
+          <div class="news-carousel-controls">
+            <button type="button" class="news-carousel-prev" aria-label="Previous news">&#10094;</button>
+            <div class="news-carousel-dots"></div>
+            <button type="button" class="news-carousel-next" aria-label="Next news">&#10095;</button>
+          </div>
         </div>
       </div>
       <div class="news-list reveal">
