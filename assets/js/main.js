@@ -199,54 +199,53 @@
     el.innerHTML = html;
   });
 
-  // ===== NEWS CAROUSEL =====
-  var carousel = document.querySelector('.news-carousel');
-  if (carousel) {
-    var track = carousel.querySelector('.news-carousel-track');
-    var imgs = carousel.querySelectorAll('.news-carousel-track img');
-    var prevBtn = carousel.querySelector('.news-carousel-prev');
-    var nextBtn = carousel.querySelector('.news-carousel-next');
-    var dotsContainer = carousel.querySelector('.news-carousel-dots');
-    var currentSlide = 0;
-    var slideCount = imgs.length;
-    var autoInterval;
-
-    // Create dots
-    for (var i = 0; i < slideCount; i++) {
-      var dot = document.createElement('button');
-      dot.className = 'news-carousel-dot' + (i === 0 ? ' active' : '');
-      dot.setAttribute('data-index', i);
-      dot.setAttribute('aria-label', 'Slide ' + (i + 1));
-      dotsContainer.appendChild(dot);
-    }
-    var dots = dotsContainer.querySelectorAll('.news-carousel-dot');
-
-    function goToSlide(idx) {
-      currentSlide = ((idx % slideCount) + slideCount) % slideCount;
-      track.style.transform = 'translateX(-' + (currentSlide * 100) + '%)';
-      dots.forEach(function(d, j) {
-        d.classList.toggle('active', j === currentSlide);
+  // ===== AWARD AND NEWS CAROUSELS =====
+  function initSlideShow(root, selector, dotsContainer, delay, onChange) {
+    var slides = Array.from(root.querySelectorAll(selector));
+    if (!slides.length || !dotsContainer) return;
+    var index = 0, timer, hovering = false, focused = false;
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var dots = Array.from(dotsContainer.querySelectorAll('button'));
+    if (!dots.length) {
+      slides.forEach(function(_, i) {
+        var dot = document.createElement('button');
+        dot.type = 'button'; dot.className = 'news-carousel-dot';
+        dot.setAttribute('aria-label', 'News ' + (i + 1));
+        dotsContainer.appendChild(dot); dots.push(dot);
       });
     }
-
-    function startAuto() {
-      autoInterval = setInterval(function() {
-        goToSlide(currentSlide + 1);
-      }, 4000);
+    function show(i) {
+      index = (i + slides.length) % slides.length;
+      slides.forEach(function(slide, j) {
+        slide.hidden = j !== index; slide.classList.toggle('is-active', j === index);
+      });
+      dots.forEach(function(dot,j) {
+        dot.classList.toggle('active',j === index);
+        dot.setAttribute('aria-pressed',String(j === index));
+      });
+      if (onChange) onChange(slides[index]);
     }
-    function stopAuto() { clearInterval(autoInterval); }
-
-    prevBtn.addEventListener('click', function() { stopAuto(); goToSlide(currentSlide - 1); startAuto(); });
-    nextBtn.addEventListener('click', function() { stopAuto(); goToSlide(currentSlide + 1); startAuto(); });
-    dotsContainer.addEventListener('click', function(e) {
-      if (e.target.classList.contains('news-carousel-dot')) {
-        stopAuto();
-        goToSlide(parseInt(e.target.getAttribute('data-index'), 10));
-        startAuto();
-      }
-    });
-    startAuto();
+    function stop(){clearInterval(timer);}
+    function start(){stop(); if(slides.length>1 && !hovering && !focused && !document.hidden && !reduced.matches) timer=setInterval(function(){show(index+1);},delay);}
+    dots.forEach(function(dot,i){dot.addEventListener('click',function(){show(i);start();});});
+    var prev=root.querySelector('.news-carousel-prev'), next=root.querySelector('.news-carousel-next');
+    if(prev) prev.addEventListener('click',function(){show(index-1);start();});
+    if(next) next.addEventListener('click',function(){show(index+1);start();});
+    root.addEventListener('mouseenter',function(){hovering=true;stop();});
+    root.addEventListener('mouseleave',function(){hovering=false;start();});
+    root.addEventListener('focusin',function(){focused=true;stop();});
+    root.addEventListener('focusout',function(e){if(!root.contains(e.relatedTarget)){focused=false;start();}});
+    document.addEventListener('visibilitychange',start);
+    show(0); start();
   }
+  var about = document.querySelector('.about-carousel');
+  if (about) initSlideShow(about,'.about-slide',about.querySelector('.about-carousel-dots'),6000,function(slide){
+    var badge=about.parentElement.querySelector('.about-img-badge');
+    badge.querySelector('.about-img-badge-num').textContent=slide.dataset.year;
+    badge.querySelector('.about-img-institution').textContent=slide.dataset.institution;
+  });
+  var newsCarousel=document.querySelector('.news-carousel');
+  if(newsCarousel) initSlideShow(newsCarousel,'.news-slide',newsCarousel.querySelector('.news-carousel-dots'),8000);
 
   // ===== CHARITY PHOTO LIGHTBOX =====
   var lightbox = document.getElementById('charity-lightbox');

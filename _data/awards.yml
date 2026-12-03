@@ -1,11 +1,20 @@
 items:
+  - id: young-researcher-2026
+    icon: "trophy"
+    featured: true
+    title_en: "2026 Young Researcher Award — CUHK Shenzhen"
+    title_zh: "2026年度青年科研奖（香港中文大学（深圳））"
+    desc_en: "One of only five recipients university-wide in 2026, and the only faculty member from the School of Humanities and Social Science (HSS) to receive this award over the past three years."
+    desc_zh: "2026年全校仅五位获奖者，黄润珂博士是人文社科学院近三年来唯一一位获得该奖项的教师。"
+    badges: ["CUHKSZ", "2026"]
+
   - id: young-researcher
     icon: "🏆"
-    title_en: "2025 Young Researcher Award"
-    title_zh: "2025年青年科研奖"
+    title_en: "2025 Young Researcher Award — HSS"
+    title_zh: "2025年人文社科学院青年科研奖"
     desc_en: "School of Humanities and Social Science Young Researcher Award (2025). Sole recipient across the entire School — CUHK Shenzhen."
     desc_zh: "2025年人文社科学院青年科研奖。全院唯一获奖者——香港中文大学（深圳）。"
-    badges: ["CUHK-SZ"]
+    badges: ["HSS", "2025"]
 
   - id: nsfc-panel
     icon: "🔬"

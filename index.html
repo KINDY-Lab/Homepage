@@ -42,11 +42,11 @@ title: KINDY Lab — CUHK Shenzhen
       <div class="hero-stat-label" data-en="Competitive Research Funding" data-zh="竞争性科研经费">Competitive Research Funding</div>
     </div>
     <div class="hero-stat">
-      <div class="hero-stat-num">200+</div>
+      <div class="hero-stat-num">300+</div>
       <div class="hero-stat-label" data-en="Kindergartens Studied" data-zh="研究覆盖幼儿园">Kindergartens Studied</div>
     </div>
     <div class="hero-stat">
-      <div class="hero-stat-num">4,000+</div>
+      <div class="hero-stat-num">5,000+</div>
       <div class="hero-stat-label" data-en="Children Impacted" data-zh="惠及儿童">Children Impacted</div>
     </div>
   </div>
@@ -57,12 +57,22 @@ title: KINDY Lab — CUHK Shenzhen
   <div class="container">
     <div class="about-grid">
       <div class="about-image reveal">
-        <div class="about-img-main reveal-img">
-          <img src="{{ 'assets/images/lab/event-young-research-award.jpg' | relative_url }}" alt="KINDY Lab team" loading="lazy" />
+        <div class="about-img-main reveal-img about-carousel" data-rotation="6000">
+          <div class="about-slide is-active" data-year="2026" data-institution="CUHKSZ">
+            <img class="award-photo-2026" src="{{ 'assets/images/lab/young-researcher-award-2026.jpg' | relative_url }}" alt="2026 CUHKSZ Young Researcher Award ceremony" loading="lazy" />
+          </div>
+          <div class="about-slide" data-year="2025" data-institution="HSS" hidden>
+            <img src="{{ 'assets/images/lab/event-young-research-award.jpg' | relative_url }}" alt="2025 HSS Young Researcher Award ceremony" loading="lazy" />
+          </div>
+          <div class="about-carousel-dots">
+            <button type="button" class="active" aria-label="2026 CUHKSZ" aria-pressed="true"></button>
+            <button type="button" aria-label="2025 HSS" aria-pressed="false"></button>
+          </div>
         </div>
-        <div class="about-img-badge">
-          <div class="about-img-badge-num">2025</div>
+        <div class="about-img-badge" aria-live="off">
+          <div class="about-img-badge-num">2026</div>
           <div class="about-img-badge-text" data-en="Young Researcher Award" data-zh="青年科研奖">Young Researcher Award</div>
+          <div class="about-img-institution">CUHKSZ</div>
         </div>
       </div>
       <div class="about-text reveal">
@@ -264,12 +274,12 @@ title: KINDY Lab — CUHK Shenzhen
       <div class="impact-desc" data-en="NSFC · CDRF · Shenzhen" data-zh="国自然 · 国发委 · 深圳市">NSFC · CDRF · Shenzhen</div>
     </div>
     <div class="impact-stat">
-      <div class="impact-num" data-target="200" data-suffix="+">200<span>+</span></div>
+      <div class="impact-num" data-target="300" data-suffix="+">300<span>+</span></div>
       <div class="impact-label" data-en="Kindergartens Served" data-zh="服务幼儿园">Kindergartens Served</div>
       <div class="impact-desc" data-en="Shenzhen · Guizhou · Zhejiang" data-zh="深圳 · 贵州 · 浙江">Shenzhen · Guizhou · Zhejiang</div>
     </div>
     <div class="impact-stat">
-      <div class="impact-num" data-target="4000" data-suffix="+">4,000<span>+</span></div>
+      <div class="impact-num" data-target="5000" data-suffix="+">5,000<span>+</span></div>
       <div class="impact-label" data-en="Children Impacted" data-zh="惠及儿童">Children Impacted</div>
       <div class="impact-desc" data-en="Directly through our programs" data-zh="通过我们的项目直接受益">Directly through our programs</div>
     </div>
@@ -286,9 +296,9 @@ title: KINDY Lab — CUHK Shenzhen
     <div class="awards-grid">
       {% for award in site.data.awards.items %}
       {% if award.icon %}
-      <div class="award-card reveal">
+      <div class="award-card reveal{% if award.featured %} award-featured{% endif %}">
         <div class="award-icon">
-          {% if award.id == 'young-researcher' %}
+          {% if award.id == 'young-researcher' or award.id == 'young-researcher-2026' %}
           <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M10 4H22V16C22 19.3 19.3 22 16 22C12.7 22 10 19.3 10 16V4Z" stroke="#D4A843" stroke-width="1.8"/><path d="M10 4H6V8C6 10.2 7.8 12 10 12" stroke="#D4A843" stroke-width="1.5"/><path d="M22 4H26V8C26 10.2 24.2 12 22 12" stroke="#D4A843" stroke-width="1.5"/><path d="M16 22V28" stroke="#D4A843" stroke-width="1.8"/><path d="M11 28H21" stroke="#D4A843" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="13" r="3" stroke="#D4A843" stroke-width="1.3" fill="none"/></svg>
           {% elsif award.id == 'nsfc-panel' %}
           <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="11" stroke="#D4A843" stroke-width="1.8"/><circle cx="16" cy="16" r="5" stroke="#D4A843" stroke-width="1.5"/><line x1="16" y1="5" x2="16" y2="27" stroke="#D4A843" stroke-width="0.8" opacity="0.4"/><line x1="5" y1="16" x2="27" y2="16" stroke="#D4A843" stroke-width="0.8" opacity="0.4"/><line x1="8.2" y1="8.2" x2="23.8" y2="23.8" stroke="#D4A843" stroke-width="0.6" opacity="0.3"/><line x1="23.8" y1="8.2" x2="8.2" y2="23.8" stroke="#D4A843" stroke-width="0.6" opacity="0.3"/></svg>
@@ -302,6 +312,12 @@ title: KINDY Lab — CUHK Shenzhen
         </div>
         <div class="award-title" data-en="{{ award.title_en }}" data-zh="{{ award.title_zh }}">{{ award.title_en }}</div>
         <p class="award-desc" data-en="{{ award.desc_en }}" data-zh="{{ award.desc_zh }}">{{ award.desc_en }}</p>
+        {% if award.featured %}
+        <div class="award-metrics">
+          <div><strong>1 of 5</strong><span data-en="University-wide recipients" data-zh="全校五位获奖者之一">University-wide recipients</span></div>
+          <div><strong data-en="Only HSS recipient" data-zh="人文社科学院唯一获奖者">Only HSS recipient</strong><span data-en="Over the past three years" data-zh="近三年来">Over the past three years</span></div>
+        </div>
+        {% endif %}
         <div class="award-badges">
           {% for badge in award.badges %}
           <span class="award-badge">{{ badge }}</span>
@@ -398,6 +414,7 @@ title: KINDY Lab — CUHK Shenzhen
           {% endfor %}
           <span class="pi-badge" data-en="👩‍🏫 Former Kindergarten Teacher" data-zh="👩‍🏫 曾任幼儿园教师">👩‍🏫 Former Kindergarten Teacher</span>
         </div>
+        <div class="pi-honor-row"><span class="pi-badge pi-honor" data-en="2026 Young Researcher Award · CUHKSZ" data-zh="2026年校级青年科研奖 · CUHKSZ">2026 Young Researcher Award · CUHKSZ</span></div>
         <div class="pi-links">
           <a href="{{ site.data.team.pi.links.scholar }}" target="_blank" class="pi-link primary">Google Scholar</a>
           <a href="{{ site.data.team.pi.links.faculty }}" target="_blank" class="pi-link secondary">Faculty Page</a>
@@ -527,47 +544,38 @@ title: KINDY Lab — CUHK Shenzhen
       What's Happening in <em>KINDY Lab</em>
     </h2>
     <div class="news-layout">
-      {% assign featured_news = site.data.news | where: "featured", true | first %}
+      {% assign sorted_news = site.data.news | sort: "date" | reverse %}
+      {% assign featured_news = sorted_news | where: "featured", true %}
       <div class="news-featured reveal">
-        <div class="news-carousel reveal-img">
-          <div class="news-carousel-track">
-            <img src="{{ 'assets/images/events/event-presentation-junlin.jpg' | relative_url }}" alt="Lab event" loading="lazy" />
-            <img src="{{ 'assets/images/events/event-conf-hk-eduhk-lihui-team.jpg' | relative_url }}" alt="Conference" loading="lazy" />
-            <img src="{{ 'assets/images/events/event-forum-gba-iram-mentor.jpg' | relative_url }}" alt="Forum" loading="lazy" />
-            <img src="{{ 'assets/images/events/event-presentation-jingwen-aera.jpg' | relative_url }}" alt="AERA presentation" loading="lazy" />
-            <img src="{{ 'assets/images/events/event-presentation-student-csp-14th.jpg' | relative_url }}" alt="Student presentation" loading="lazy" />
-            <img src="{{ 'assets/images/events/training-group-photo.jpg' | relative_url }}" alt="Training" loading="lazy" />
-            <img src="{{ 'assets/images/events/training-sz-discussion.jpg' | relative_url }}" alt="Discussion" loading="lazy" />
-            <img src="{{ 'assets/images/events/training-sz-group-photo.jpg' | relative_url }}" alt="Group photo" loading="lazy" />
+        <div class="news-carousel">
+          {% for item in featured_news %}
+          <div class="news-slide{% if forloop.first %} is-active{% endif %}" {% unless forloop.first %}hidden{% endunless %}>
+            <img class="news-slide-photo{% if item.date == '2026-12' %} award-photo-2026{% endif %}" src="{{ item.image | relative_url }}" alt="{{ item.title_en | escape }}" loading="lazy" />
+            <div class="news-featured-content">
+              <div class="news-category">{{ item.badge }}</div>
+              <div class="news-featured-title" data-en="{{ item.title_en | escape }}" data-zh="{{ item.title_zh | escape }}">{{ item.title_en }}</div>
+              <p class="news-featured-desc" data-en="{{ item.desc_en | escape }}" data-zh="{{ item.desc_zh | escape }}">{{ item.desc_en }}</p>
+              <div class="news-date">{{ item.date }}</div>
+            </div>
           </div>
-          <button class="news-carousel-prev" aria-label="Previous">&#10094;</button>
-          <button class="news-carousel-next" aria-label="Next">&#10095;</button>
+          {% endfor %}
+          <button type="button" class="news-carousel-prev" aria-label="Previous news">&#10094;</button>
+          <button type="button" class="news-carousel-next" aria-label="Next news">&#10095;</button>
           <div class="news-carousel-dots"></div>
-        </div>
-        <div class="news-featured-content">
-          <div class="news-category" data-en="{{ featured_news.badge }}" data-zh="{{ featured_news.badge }}">{{ featured_news.badge }}</div>
-          <div class="news-featured-title" data-en="{{ featured_news.title_en }}" data-zh="{{ featured_news.title_zh }}">{{ featured_news.title_en }}</div>
-          {% if featured_news.desc_en %}
-          <p class="news-featured-desc" data-en="{{ featured_news.desc_en }}" data-zh="{{ featured_news.desc_zh }}">{{ featured_news.desc_en }}</p>
-          {% endif %}
-          <div class="news-date">{{ featured_news.date }}</div>
         </div>
       </div>
       <div class="news-list reveal">
-        {% assign sorted_news = site.data.news | sort: "date" | reverse %}
-        {% for item in sorted_news limit: 8 %}
-        {% unless item.featured %}
-        <a href="#" class="news-item">
+        {% for item in sorted_news limit: 10 %}
+        {% if item.url %}<a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" class="news-item">{% else %}<div class="news-item">{% endif %}
           <div class="news-item-dot"></div>
           <div>
             <div class="news-item-date">{{ item.date }}</div>
-            <div class="news-item-title" data-en="{{ item.title_en }}" data-zh="{{ item.title_zh }}">
-              {{ item.title_en }}
+            <div class="news-item-title">
+              <span data-en="{{ item.title_en | escape }}" data-zh="{{ item.title_zh | escape }}">{{ item.title_en }}</span>
               <span class="news-item-badge badge-{{ item.category }}">{{ item.badge }}</span>
             </div>
           </div>
-        </a>
-        {% endunless %}
+        {% if item.url %}</a>{% else %}</div>{% endif %}
         {% endfor %}
       </div>
     </div>
@@ -627,6 +635,20 @@ title: KINDY Lab — CUHK Shenzhen
           <div class="media-logo">AIED</div>
           <div class="media-logo">CVPR</div>
         </div>
+      </div>
+    </div>
+    <div class="official-coverage">
+      <div class="media-label" data-en="Official University Coverage" data-zh="学校官方报道">Official University Coverage</div>
+      <div class="coverage-grid">
+        {% for item in sorted_news %}
+        {% if item.url %}
+        <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" class="coverage-link">
+          <span class="news-item-date">{{ item.date }} · HSS</span>
+          <span data-en="{{ item.title_en | escape }}" data-zh="{{ item.title_zh | escape }}">{{ item.title_en }}</span>
+          <span class="coverage-arrow" aria-hidden="true">↗</span>
+        </a>
+        {% endif %}
+        {% endfor %}
       </div>
     </div>
   </div>

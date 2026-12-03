@@ -7,8 +7,8 @@ pi:
   institution_zh: "香港中文大学（深圳）人文社科学院"
   photo: "assets/images/team/pi-runke-huang.png"
   email: "runkehuang@cuhk.edu.cn"
-  bio_en: "Dr. Runke Huang is an Assistant Professor at the School of Humanities and Social Science, The Chinese University of Hong Kong, Shenzhen. Her research focuses on early childhood education quality, child development, and evidence-based interventions, with particular expertise in randomized controlled trials and AI-powered assessment systems. She is the creator of ChildMind AI Education (童心智教), China's first LLM-based instructional quality assessment system for early childhood education."
-  bio_zh: "黄润珂博士是香港中文大学（深圳）人文社科学院助理教授。她的研究方向包括幼儿教育质量评估、儿童发展及循证教育干预，特别擅长随机对照试验和AI驱动的评估系统。她是「童心智教」系统的创建者——中国首个基于大语言模型的幼儿教育教学质量评估系统。"
+  bio_en: "Dr. Runke Huang is an Assistant Professor at the School of Humanities and Social Science, The Chinese University of Hong Kong, Shenzhen. Her research focuses on early childhood education quality, child development, and evidence-based interventions, with particular expertise in randomized controlled trials and AI-powered assessment systems. She is the creator of ChildMind AI Education (童心智教), China's first LLM-based instructional quality assessment system for early childhood education. She received the CUHK Shenzhen Young Researcher Award in 2026, following the HSS Young Researcher Award in 2025."
+  bio_zh: "黄润珂博士是香港中文大学（深圳）人文社科学院助理教授。她的研究方向包括幼儿教育质量评估、儿童发展及循证教育干预，特别擅长随机对照试验和AI驱动的评估系统。她是「童心智教」系统的创建者——中国首个基于大语言模型的幼儿教育教学质量评估系统。她于2026年荣获香港中文大学（深圳）校级青年科研奖，此前于2025年获人文社科学院青年科研奖。"
   education:
     - degree: "PhD"
       field_en: "Child Development and Learning"
